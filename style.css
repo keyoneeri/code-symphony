@@ -1,0 +1,144 @@
+:root {
+  --ink: #0b0a0c;
+  --leather: #141116;
+  --paper: #e9e0cc;
+  --rule: #d3c7ab;
+  --pencil: #241d20;
+  --faint: #6d6055;
+  --red: #b3121d;
+  --display: 'UnifrakturCook', 'Old English Text MT', serif;
+  --body: 'IM Fell English', Georgia, serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  --lh: 24px;
+  --loud: 0;
+}
+
+* { box-sizing: border-box; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+body {
+  margin: 0; min-height: 100dvh;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px;
+  height: 100dvh; padding: 22px clamp(16px, 3vw, 44px) 20px;
+  background: radial-gradient(70vw 60vh at 86% -6%, #4a2414 0%, #1b1113 46%, transparent 78%), var(--ink);
+  color: var(--paper); font: 17px/1.45 var(--body);
+}
+button, select, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+h1 { margin: 0; font: 700 clamp(42px, 4.6vw, 64px)/.95 var(--display); }
+.top p { margin: 8px 0 0; color: #cbc1b0; }
+
+/* Flames lean on --loud, which follows the music. */
+.candles { display: flex; align-items: end; gap: 16px; padding-right: 10px; }
+.candles i { position: relative; width: 15px; height: 40px; border-radius: 3px 3px 1px 1px; background: linear-gradient(90deg, #cdbf9f, #f0e6cd 40%, #b5a583); }
+.candles i:nth-child(2) { height: 56px; }
+.candles i:nth-child(3) { height: 30px; }
+.candles i::before {
+  content: ''; position: absolute; left: 50%; bottom: calc(100% + 3px); width: 11px; height: 24px; margin-left: -5.5px;
+  border-radius: 50% 50% 46% 46% / 72% 72% 30% 30%;
+  background: radial-gradient(60% 46% at 50% 78%, #fffbe8 0 34%, #ffc957 62%, #e2621c);
+  box-shadow: 0 0 calc(18px + var(--loud) * 46px) calc(3px + var(--loud) * 12px) #ff9a3c66;
+  transform-origin: 50% 100%;
+  transform: scale(calc(1 + var(--loud) * .18), calc(.86 + var(--loud) * .85));
+  animation: flicker 2.3s ease-in-out infinite alternate;
+}
+.candles i:nth-child(2)::before { animation-duration: 1.7s; }
+.candles i:nth-child(3)::before { animation-duration: 3.1s; }
+@keyframes flicker { 0% { rotate: -2.5deg; } 40% { rotate: 1.5deg; } 100% { rotate: 3deg; } }
+
+/* ---------- the open book ---------- */
+
+.book {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0;
+  padding: 10px; border-radius: 6px; background: var(--leather); box-shadow: 0 24px 60px #000a;
+}
+.page { isolation: isolate; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--paper); color: var(--pencil); }
+.page:first-child { background: linear-gradient(90deg, transparent 88%, #6b523622), var(--paper); border-radius: 3px 0 0 3px; box-shadow: inset -1px 0 #0004; }
+.page:last-child { background: linear-gradient(270deg, transparent 88%, #6b523626), var(--paper); border-radius: 0 3px 3px 0; }
+.scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-color: #bcae90 transparent; }
+
+.strip, .heading { padding: 14px 24px 12px; border-bottom: 1px solid var(--rule); }
+.strip { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; min-height: 76px; }
+.strip select { max-width: 210px; }
+.heading { min-height: 76px; }
+.heading h2 { margin: 0; font: 700 30px/1.05 var(--display); overflow-wrap: anywhere; }
+.heading p { margin: 3px 0 0; font-style: italic; color: var(--faint); }
+
+select { padding: 5px 8px; border: 1px solid currentColor; border-radius: 0; background: transparent; }
+select option { background: var(--paper); color: var(--pencil); }
+
+.editor { display: grid; grid-template-columns: auto 1fr; min-width: max-content; min-height: 100%; font: 14.5px/var(--lh) var(--mono); }
+#gutter { position: sticky; left: 0; z-index: 2; padding: 12px 10px 24px 16px; text-align: right; color: #9c8d77; background: var(--paper); border-right: 1px solid #b3121d66; }
+#gutter div { height: var(--lh); }
+#gutter b { color: var(--red); font-weight: 600; margin-right: 6px; }
+.sheet { position: relative; padding: 12px 24px 24px 14px; background: repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px) var(--lh)) 0 12px local; }
+#ink, #code { margin: 0; font: inherit; font-variant-ligatures: none; letter-spacing: 0; tab-size: 4; white-space: pre; }
+#ink { min-height: var(--lh); pointer-events: none; }
+#code {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 12px 24px 24px 14px;
+  border: 0; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--red);
+}
+#code:focus { outline: none; }
+.page:has(#code:focus-visible) #gutter { border-right-color: var(--red); box-shadow: 1px 0 var(--red); }
+#code::selection { background: #b3121d44; }
+#ink div { height: var(--lh); margin: 0 -24px 0 -14px; padding: 0 24px 0 14px; }
+#ink .playing { background: #b3121d22; }
+#ink .keyword { color: var(--red); }
+#ink .string { color: #6d4a12; }
+#ink .number { color: #2f4a63; }
+#ink .comment { color: #7c6d5e; font-style: italic; }
+#ink .bad, #ink .wrong > span:first-child { text-decoration: underline wavy var(--red); text-underline-offset: 4px; }
+
+#faults:not(:empty) { padding: 10px 24px 14px; border-top: 1px solid var(--rule); max-height: 34%; overflow: auto; }
+#faults p { margin: 0 0 2px; font-style: italic; color: var(--faint); }
+#faults button { display: block; width: 100%; padding: 3px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+#faults button:hover { color: var(--red); }
+#faults b { color: var(--red); font-weight: 400; }
+
+/* ---------- chant notation ---------- */
+
+#score { display: block; margin: 6px auto 0; }
+#score .staff line { stroke: #b3121d; stroke-width: 1; opacity: .72; }
+#score path, #score .ink, #score circle { fill: var(--pencil); }
+#score .bar { stroke: var(--pencil); stroke-width: 1; }
+#score .thick { stroke: var(--pencil); stroke-width: 3.5; }
+#score .ledger { stroke: var(--pencil); stroke-width: 1; opacity: .6; }
+#score .hollow { fill: none; stroke: var(--pencil); stroke-width: 1.4; }
+#score text { font: 15px var(--body); fill: var(--pencil); }
+#score .times { font-size: 17px; fill: var(--red); }
+#score .comment text { font-style: italic; fill: var(--faint); }
+#score .keyword text { fill: var(--red); }
+#score .note { cursor: pointer; }
+#score .note:hover path, #score .note:hover text { fill: var(--red); }
+#score .blot { fill: #7d0f18; opacity: .5; }
+#score .bad text { text-decoration: underline wavy var(--red); }
+#score .now path:not(.blot), #score .now text { fill: #e0101f; }
+#score .now .hollow { stroke: #e0101f; }
+
+/* ---------- controls ---------- */
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.controls label { display: flex; align-items: center; gap: 9px; }
+.controls button { min-height: 44px; padding: 0 20px; border: 1px solid #6a5d55; background: none; cursor: pointer; }
+.controls button:hover:not(:disabled) { border-color: var(--paper); }
+.controls button:disabled { opacity: .4; cursor: default; }
+.controls .play { min-width: 112px; border-color: var(--red); background: var(--red); color: #fff4ea; font-size: 19px; }
+.controls .play:hover { background: #d0202c; border-color: #d0202c; }
+.controls #save { margin-left: auto; }
+input[type=range] { width: 130px; accent-color: var(--red); }
+output { min-width: 2.2em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 899px) {
+  body { height: auto; display: block; padding-bottom: 0; }
+  .top { margin-bottom: 18px; }
+  .candles { display: none; }
+  .book { grid-template-columns: minmax(0, 1fr); margin: 0 -8px; }
+  .page:first-child .scroll { max-height: 52dvh; }
+  .page:last-child .scroll { max-height: 62dvh; }
+  .strip, .heading { padding-inline: 16px; }
+  .controls { position: sticky; bottom: 0; z-index: 5; margin: 14px -16px 0; padding: 12px 16px; background: var(--ink); gap: 10px 16px; }
+  .controls #save { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .candles i::before { animation: none; } }
