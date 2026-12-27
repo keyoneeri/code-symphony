@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Symphony</title>
+<meta name="description" content="Paste in code and hear it sung. Indentation sets the pitch, loops repeat, and mistakes sound like mistakes.">
+<meta name="theme-color" content="#0b0a0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23e8e0cf'/><path d='M4 9h24M4 14h24M4 19h24M4 24h24' stroke='%23b3121d'/><path d='M8 16h6v5H8zM18 9h6v5h-6z' fill='%230b0a0c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Code Symphony</h1>
+    <p>Paste in code and hear it sung. Indentation sets the pitch, loops repeat, and mistakes sound like mistakes.</p>
+  </div>
+  <div class="candles" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<main class="book">
+  <section class="page" aria-label="Your code">
+    <div class="strip">
+      <label>Example <select id="example"></select></label>
+      <label>Language <select id="lang"></select></label>
+    </div>
+    <div class="scroll" id="code-scroll">
+      <div class="editor">
+        <div id="gutter" aria-hidden="true"></div>
+        <div class="sheet">
+          <pre id="ink" aria-hidden="true"></pre>
+          <textarea id="code" wrap="off" spellcheck="false" autocapitalize="none" autocomplete="off" aria-label="Code to perform" aria-describedby="tab-hint"></textarea>
+        </div>
+      </div>
+    </div>
+    <p id="tab-hint" class="visually-hidden">Tab indents. To leave the editor, press Escape and then Tab.</p>
+    <div id="faults" role="status"></div>
+  </section>
+
+  <section class="page" aria-label="The score">
+    <div class="heading">
+      <h2>Requiem for <span id="title"></span></h2>
+      <p id="key"></p>
+    </div>
+    <div class="scroll" id="score-scroll">
+      <svg id="score" role="img" aria-label="The code written out as chant notation"></svg>
+    </div>
+  </section>
+</main>
+
+<footer class="controls">
+  <button id="play" class="play" type="button">Play</button>
+  <button id="stop" type="button" disabled>Stop</button>
+  <label class="slider">Tempo <input id="tempo" type="range" min="40" max="180" step="1"><output id="tempo-out"></output></label>
+  <label class="slider">Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
+  <label>Mode <select id="mode"></select></label>
+  <button id="save" type="button">Save as WAV</button>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
